@@ -365,6 +365,7 @@ details.fold summary {
 .route-block.offline .route-leaflet,
 .route-block.tiles-failed .route-leaflet { visibility: hidden; }
 .route-fallback text { fill: #fff; font-size: 12px; font-weight: 700; }
+.route-fallback .fallback-caption { fill: #5c564c; font-size: 13px; font-weight: 500; }
 .route-fallback circle.k-start, .route-fallback circle.k-hotel { fill: #1b2a4a; }
 .route-fallback circle.k-end { fill: #2f6b4f; }
 .route-fallback circle.k-sight { fill: #c4452d; }

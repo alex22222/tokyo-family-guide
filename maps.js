@@ -67,7 +67,7 @@
   function drawFallback(svg, stops) {
     const width = 640;
     const height = 360;
-    const pts = project(stops, width, height, 36);
+    const pts = spreadFallback(project(stops, width, height, 42), width, height, 34);
     const line = pts.map((p) => p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" ");
     const arrows = pts.slice(0, -1).map((p, i) => {
       const q = pts[i + 1];
@@ -87,7 +87,27 @@
     svg.innerHTML = '<rect width="640" height="360" fill="#f7f1e6"></rect>' +
       '<polyline points="' + line + '" fill="none" stroke="#c4452d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline>' +
       arrows + marks +
-      '<text x="16" y="344" fill="#5c564c" font-size="13">顺序示意图，按当天游玩先后连接，不是精确道路。</text>';
+      '<text class="fallback-caption" x="16" y="348">顺序示意图，按当天游玩先后连接，不是精确道路。</text>';
+  }
+
+  function spreadFallback(pts, width, height, pad) {
+    const placed = [];
+    const bottom = height - 46;
+    return pts.map((origin) => {
+      let point = { x: origin.x, y: origin.y };
+      let step = 0;
+      while (placed.some((prev) => Math.hypot(point.x - prev.x, point.y - prev.y) < 30) && step < 16) {
+        const angle = -Math.PI / 2 + step * (Math.PI / 4);
+        const radius = 26 + Math.floor(step / 8) * 16;
+        point = {
+          x: Math.min(Math.max(origin.x + Math.cos(angle) * radius, pad), width - pad),
+          y: Math.min(Math.max(origin.y + Math.sin(angle) * radius, pad), bottom)
+        };
+        step += 1;
+      }
+      placed.push(point);
+      return point;
+    });
   }
 
   function cardHtml(route, index) {
@@ -220,9 +240,9 @@
       const origin = map.latLngToContainerPoint([stop.lat, stop.lng]);
       let point = origin;
       let step = 0;
-      while (placed.some(function (prev) { return point.distanceTo(prev) < 32; }) && step < 12) {
+      while (placed.some(function (prev) { return point.distanceTo(prev) < 36; }) && step < 16) {
         const angle = -Math.PI / 2 + step * (Math.PI / 4);
-        const radius = 28 + Math.floor(step / 8) * 18;
+        const radius = 32 + Math.floor(step / 8) * 18;
         point = origin.add(L.point(Math.cos(angle) * radius, Math.sin(angle) * radius));
         step += 1;
       }
