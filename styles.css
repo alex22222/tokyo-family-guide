@@ -168,6 +168,26 @@ button, input { font: inherit; }
 #overview .hero { margin-bottom: 8px; }
 #overview h2 { margin-top: 22px; }
 .swap-note { margin: 10px 0 0; }
+.fuji-plan {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0 4px;
+}
+.fuji-plan article {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.fuji-plan h4 { margin: 0 0 4px; }
+.fuji-plan p { margin: 4px 0; font-size: 14px; line-height: 1.55; }
+.plan-tag {
+  display: inline-block;
+  margin: 0 0 4px !important;
+  color: var(--vermilion);
+  font-size: 13px !important;
+  font-weight: 700;
+}
 
 h2, h3, h4 { font-family: var(--serif); line-height: 1.35; }
 h2 { font-size: 28px; margin: 28px 0 10px; color: var(--indigo); }
@@ -499,6 +519,8 @@ footer.site {
 @media (min-width: 760px) {
   .stat-grid { grid-template-columns: repeat(4, 1fr); }
   .total-grid { grid-template-columns: 1fr 1fr; }
+  .fuji-plan { grid-template-columns: 1fr 1fr; }
+  .fuji-local { grid-column: 1 / -1; }
   .grid-2 { grid-template-columns: 1fr 1fr; }
   .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
   .hero { padding: 32px 36px; }
