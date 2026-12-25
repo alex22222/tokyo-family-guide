@@ -158,56 +158,9 @@ button, input { font: inherit; }
 .wrap {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 20px 16px calc(80px + env(safe-area-inset-bottom));
+  padding: 10px 16px calc(80px + env(safe-area-inset-bottom));
   padding-left: max(16px, env(safe-area-inset-left));
   padding-right: max(16px, env(safe-area-inset-right));
-}
-
-.hero {
-  background: var(--indigo);
-  color: #f6f1e7;
-  border-radius: 24px;
-  padding: 28px 22px;
-  box-shadow: var(--shadow);
-  position: relative;
-  overflow: hidden;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  right: -40px;
-  top: -40px;
-  width: 180px;
-  height: 180px;
-  border: 18px solid rgba(196, 69, 45, 0.35);
-  border-radius: 50%;
-}
-.kicker {
-  color: #f0c9a0;
-  letter-spacing: 0.16em;
-  font-size: 12px;
-  margin: 0 0 8px;
-}
-.hero h1 {
-  font-family: var(--serif);
-  font-size: clamp(28px, 5vw, 44px);
-  line-height: 1.25;
-  margin: 0 0 10px;
-  font-weight: 700;
-}
-.hero p { margin: 0; max-width: 46em; color: #e7e0d4; }
-.meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
-}
-.chip {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 13px;
 }
 .notice, .warn, .okbox {
   border-radius: 14px;
@@ -219,10 +172,9 @@ button, input { font: inherit; }
 .okbox { background: #eef6f1; border: 1px solid #c9dfd2; color: #1e4a36; }
 
 .view { display: none; scroll-margin-top: var(--header-offset, 148px); }
-.view.active { display: block; padding-top: 4px; }
+.view.active { display: block; padding-top: 0; }
 .view h2:first-child { margin-top: 0; }
-#overview .hero { margin-bottom: 8px; }
-#overview h2 { margin-top: 22px; }
+#overview h2 { margin-top: 0; margin-bottom: 8px; }
 .swap-note { margin: 10px 0 0; }
 .fuji-plan {
   display: grid;
@@ -664,7 +616,6 @@ footer.site {
   .fuji-local { grid-column: 1 / -1; }
   .grid-2 { grid-template-columns: 1fr 1fr; }
   .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
-  .hero { padding: 32px 36px; }
   .day-overview { grid-template-columns: repeat(3, 1fr); }
   .route-map-wrap { height: 460px; }
 }
@@ -675,14 +626,5 @@ footer.site {
   .weather-day { padding: 5px 2px; }
   .weather-day b, .weather-day span, .weather-day strong, .weather-day small { font-size: 11px; }
   .weather-icon { font-size: 16px; }
-  .wrap { padding-top: 12px; }
-  .hero { padding: 22px 18px 20px; }
-  .hero h1 { font-size: 26px; margin-bottom: 12px; }
-  .hero::after {
-    width: 110px;
-    height: 110px;
-    right: -48px;
-    top: -48px;
-    border-width: 12px;
-  }
+  .wrap { padding-top: 8px; }
 }
