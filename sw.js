@@ -1,4 +1,4 @@
-const CACHE = "tokyo-family-guide-v13";
+const CACHE = "tokyo-family-guide-v14";
 const FILES = [
   "./",
   "./index.html",
@@ -19,6 +19,34 @@ const FILES = [
   "./og.jpg"
 ];
 
+function isFreshRequest(request) {
+  if (request.mode === "navigate") return true;
+  const path = new URL(request.url).pathname;
+  return path.endsWith("/") || path.endsWith("/index.html") || path.endsWith("/styles.css") || path.endsWith("/app.js") || path.endsWith("/routes.js") || path.endsWith("/maps.js");
+}
+
+async function putCache(request, response) {
+  const cache = await caches.open(CACHE);
+  await cache.put(request, response.clone());
+  if (request.mode === "navigate") await cache.put("./index.html", response.clone());
+}
+
+async function networkFirst(request) {
+  try {
+    const response = await fetch(request, { cache: "no-store" });
+    if (response && response.ok) await putCache(request, response);
+    return response;
+  } catch (error) {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    if (request.mode === "navigate") {
+      const fallback = await caches.match("./index.html");
+      if (fallback) return fallback;
+    }
+    throw error;
+  }
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));
 });
@@ -33,6 +61,10 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  if (isFreshRequest(event.request)) {
+    event.respondWith(networkFirst(event.request));
+    return;
+  }
   event.respondWith(
     fetch(event.request).then((response) => {
       if (response && response.ok) {

@@ -492,20 +492,45 @@ details.fold summary {
   gap: 8px;
   margin-top: 12px;
 }
-.day-jump a {
+.day-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px 10px;
+  min-width: 0;
+}
+.day-card-main {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 6px 12px;
   text-decoration: none;
   color: inherit;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 12px 14px;
 }
-.day-jump a strong { color: var(--indigo); }
-.day-jump a span { color: var(--ink); }
+.day-card-main strong { color: var(--indigo); }
+.day-card-main span { color: var(--ink); }
+.day-xhs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.day-xhs span { color: var(--muted); }
+.day-xhs a {
+  color: #1d4e89;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.xhs-list { padding-left: 18px; }
+.xhs-list li { margin: 8px 0; }
+.xhs-list span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
 .star { color: var(--vermilion); font-weight: 700; }
 
 footer.site {
