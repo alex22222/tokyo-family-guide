@@ -324,6 +324,143 @@ details.fold summary {
   stroke-linejoin: round;
 }
 
+.route-block {
+  margin: 16px 0 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+.route-head h3 { margin: 0 0 4px; }
+.route-head p { margin: 0 0 8px; color: var(--muted); }
+.route-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.route-legend span {
+  border-radius: 999px;
+  padding: 2px 8px;
+  color: #fff;
+  font-size: 12px;
+}
+.route-map-wrap {
+  position: relative;
+  z-index: 0;
+  height: 340px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #f7f1e6;
+}
+.route-leaflet, .route-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.route-fallback { z-index: 2; }
+.route-block.tiles-ready:not(.offline):not(.tiles-failed) .route-fallback { display: none; }
+.route-block.offline .route-leaflet,
+.route-block.tiles-failed .route-leaflet { visibility: hidden; }
+.route-fallback text { fill: #fff; font-size: 12px; font-weight: 700; }
+.route-fallback circle.k-start, .route-fallback circle.k-hotel { fill: #1b2a4a; }
+.route-fallback circle.k-end { fill: #2f6b4f; }
+.route-fallback circle.k-sight { fill: #c4452d; }
+.route-fallback circle.k-food { fill: #b08948; }
+.route-fallback circle.k-transit { fill: #3d5a80; }
+.route-marker, .route-dir { background: transparent; border: 0; }
+.route-marker span {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.35);
+}
+.route-marker.k-start span, .route-marker.k-hotel span, .route-legend .k-start, .route-legend .k-hotel { background: #1b2a4a; }
+.route-marker.k-end span, .route-legend .k-end { background: #2f6b4f; }
+.route-marker.k-sight span, .route-legend .k-sight { background: #c4452d; }
+.route-marker.k-food span, .route-legend .k-food { background: #b08948; }
+.route-marker.k-transit span, .route-legend .k-transit { background: #3d5a80; }
+.route-dir span {
+  display: block;
+  color: #1b2a4a;
+  font-size: 14px;
+  line-height: 16px;
+  text-align: center;
+}
+.route-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 12px 0 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.route-chip {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 10px 6px 6px;
+  cursor: pointer;
+}
+.route-chip b {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: #1b2a4a;
+}
+.route-chip.k-sight b { background: #c4452d; }
+.route-chip.k-food b { background: #b08948; }
+.route-chip.k-transit b { background: #3d5a80; }
+.route-chip.k-end b { background: #2f6b4f; }
+.route-chip.active { border-color: var(--indigo); box-shadow: 0 0 0 2px rgba(27, 42, 74, 0.15); }
+.route-arrow { color: var(--muted); flex: 0 0 auto; }
+.route-card {
+  margin-top: 8px;
+  background: #fbf7f0;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.route-card h3 { margin: 0 0 6px; }
+.route-card h3 small {
+  display: block;
+  font-family: var(--font);
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 13px;
+}
+.route-kicker { margin: 0 0 4px; color: var(--vermilion); font-weight: 700; font-size: 13px; }
+.route-card .maps, .route-links .maps {
+  display: inline-block;
+  margin-top: 6px;
+  background: var(--indigo);
+  color: #fff !important;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+.route-legs { margin: 8px 0; }
+.route-legs summary { cursor: pointer; font-weight: 700; color: var(--indigo); }
+.route-legs a { display: block; margin: 6px 0; }
+
 .day-jump {
   display: grid;
   grid-template-columns: 1fr;
@@ -357,6 +494,7 @@ footer.site {
   .day-jump { grid-template-columns: 1fr 1fr; }
   .hero { padding: 40px 36px; }
   .day-overview { grid-template-columns: repeat(3, 1fr); }
+  .route-map-wrap { height: 460px; }
 }
 
 @media (max-width: 759px) {
@@ -376,4 +514,7 @@ footer.site {
   .hero, .card, .food article { box-shadow: none; }
   a { color: inherit; text-decoration: none; }
   .maps::after { content: " (" attr(href) ")"; font-size: 11px; word-break: break-all; }
+  .route-leaflet { display: none !important; }
+  .route-fallback { display: block !important; position: relative; height: 280px; }
+  .route-map-wrap { height: auto; }
 }

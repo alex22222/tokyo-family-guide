@@ -1,9 +1,16 @@
-const CACHE = "tokyo-family-guide-v5";
+const CACHE = "tokyo-family-guide-v6";
 const FILES = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./routes.js",
+  "./maps.js",
+  "./vendor/leaflet/leaflet.js",
+  "./vendor/leaflet/leaflet.css",
+  "./vendor/leaflet/images/layers.png",
+  "./vendor/leaflet/images/layers-2x.png",
+  "./vendor/leaflet/images/marker-icon.png",
   "./favicon.svg",
   "./manifest.json",
   "./apple-touch-icon.png",

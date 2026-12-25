@@ -22,6 +22,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -169,6 +170,7 @@
         <div><b>雨雪备选</b>品川站内吃饭，铁塔改室内商场，早回酒店</div>
       </div>
       <div class="okbox">去程东方航空 MU537：2027年1月27日 09:35 从上海虹桥 T1 起飞，13:30 抵达东京羽田 T3。下面的时间都按日本当地时间。</div>
+      <div class="route-block" data-route="day1"></div>
 
       <h3>从羽田 T3 到酒店</h3>
       <div class="leg">
@@ -269,6 +271,7 @@
         <div><b>提前购票</b>晴空塔展望台建议网上买；科学博物馆可现场</div>
         <div><b>雨雪备选</b>浅草寺仍可去；晴空塔商场室内；上野改科学博物馆</div>
       </div>
+      <div class="route-block" data-route="day2"></div>
 
       <h3>路线</h3>
       <div class="leg">
@@ -360,6 +363,7 @@
         <div><b>提前购票</b>SHIBUYA SKY 两张大人票提前网上买；孩子的小人票当天窗口买</div>
         <div><b>雨雪备选</b>神宫仍可去；SKY 可能因强风关闭屋顶，改涩谷室内商场和宝可梦中心</div>
       </div>
+      <div class="route-block" data-route="day3"></div>
 
       <h3>路线</h3>
       <div class="leg">
@@ -451,6 +455,7 @@
           </div>
 
           <div class="warn">周六酒店发往品川的首班接驳车公开时刻是 9:28，赶不上早班横须贺线。今天请步行或打车去品川，目标 8:00 前到站。</div>
+          <div class="route-block" data-route="day4"></div>
 
           <h3>路线</h3>
           <div class="leg">
@@ -537,6 +542,7 @@
             <div><b>提前购票</b>周游券可提前买；大涌谷看当天火山和缆车公告</div>
             <div><b>停运备选</b>缆车停了就留在箱根汤本泡足汤、逛老街，不硬上山</div>
           </div>
+          <div class="route-block" data-route="day4h"></div>
           <div class="leg">
             <strong>品川 → 小田原 → 箱根汤本</strong>
             <p>东海道新干线こだま或ひかり到小田原，约 25–35 分钟。再换小田急或箱根登山线到汤本。从品川坐新干线比从新宿坐浪漫特快更顺。</p>
@@ -610,6 +616,7 @@
             <div><b>雨雪备选</b>多数项目仍开放，带轻便雨衣；表演以 App 为准</div>
           </div>
           <div class="okbox">2027年1月31日官方日历：迪士尼海洋 9:00–21:00。成人一日票当日显示 10,900 日元。孩子买 4–11 岁小人票，同一价格档为 5,600 日元。三人合计 27,400 日元。当天公开信息里，地心探险之旅、大部分电气铁路、美人鱼剧场和夜间港湾表演 Believe! Sea of Dreams 列为临时休止；晚上可看的是约 20:25 的 Sky Full of Colors。出发前一周再打开当天日历。</div>
+          <div class="route-block" data-route="day5sea"></div>
         </div>
         <div class="tab-panel" data-panel="land">
           <div class="card day-overview">
@@ -621,6 +628,7 @@
             <div><b>雨雪备选</b>室内项目和商店更多，仍要排队</div>
           </div>
           <div class="okbox">2027年1月31日官方日历：迪士尼乐园 9:00–21:00，成人一日票显示 10,900 日元，小人票 5,600 日元，三人 27,400 日元。1 月 13 日到 3 月 31 日有 Minnie @Funderland 相关演出，是否要抽选或付费以 App 为准。</div>
+          <div class="route-block" data-route="day5land"></div>
         </div>
       </div>
 
@@ -706,6 +714,7 @@
 
       <div class="okbox">返程东方航空 MU538：2027年2月1日 14:30 从东京羽田 T3 起飞，17:30 抵达上海虹桥 T1。下面的时间都按日本当地时间。</div>
       <div class="warn">14:30 起飞，上午不排景点。10:30 前退房，11:00 左右离开酒店，11:30–12:00 到羽田 T3，留出值机托运、离境退税和免税店时间。</div>
+      <div class="route-block" data-route="day6"></div>
       <div class="notice">日本科学未来馆官网写明 2026 年 10 月 1 日到 2027 年 4 月 22 日全馆休馆整修。周一上野的科学博物馆和动物园也闭馆。</div>
 
       <h3>倒推时间</h3>
@@ -938,6 +947,9 @@
   <footer class="site">
     <p>东京亲子手册 · 给三口之家现场使用。价格与时刻会变，出门前以各设施官网为准。祝一路顺利。</p>
   </footer>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="routes.js"></script>
+  <script src="maps.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -8,6 +8,7 @@
     navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + target));
     const active = document.getElementById(target);
     if (active) active.scrollIntoView({ block: "start" });
+    if (window.refreshRouteMaps) window.refreshRouteMaps(target);
   }
 
   function route() {
@@ -27,6 +28,8 @@
         const name = btn.getAttribute("data-tab");
         buttons.forEach((b) => b.classList.toggle("active", b === btn));
         panels.forEach((p) => p.classList.toggle("active", p.getAttribute("data-panel") === name));
+        const view = group.closest(".view");
+        if (view && window.refreshRouteMaps) window.refreshRouteMaps(view.id);
       });
     });
   });
