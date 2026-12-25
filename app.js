@@ -1,6 +1,13 @@
 (function () {
   const views = Array.from(document.querySelectorAll(".view"));
   const navLinks = Array.from(document.querySelectorAll(".nav-scroll a"));
+  const topbar = document.querySelector(".topbar");
+
+  function syncHeaderOffset() {
+    if (!topbar) return;
+    const height = Math.ceil(topbar.getBoundingClientRect().height);
+    document.documentElement.style.setProperty("--header-offset", height + 16 + "px");
+  }
 
   function showView(id) {
     const target = views.find((v) => v.id === id) ? id : "overview";
@@ -17,7 +24,12 @@
   }
 
   window.addEventListener("hashchange", route);
-  window.addEventListener("load", route);
+  window.addEventListener("load", () => {
+    syncHeaderOffset();
+    route();
+  });
+  window.addEventListener("resize", syncHeaderOffset);
+  syncHeaderOffset();
   route();
 
   document.querySelectorAll("[data-tabs]").forEach((group) => {
@@ -43,13 +55,6 @@
       localStorage.setItem(storageKey, JSON.stringify(saved));
     });
   });
-
-  const printBtn = document.getElementById("printBtn");
-  if (printBtn) printBtn.addEventListener("click", () => window.print());
-
-  const safariHint = document.getElementById("safariHint");
-  const standalone = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
-  if (safariHint && standalone) safariHint.hidden = true;
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
