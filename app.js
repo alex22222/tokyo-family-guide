@@ -14,7 +14,8 @@
     views.forEach((v) => v.classList.toggle("active", v.id === target));
     navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + target));
     const active = document.getElementById(target);
-    if (active) active.scrollIntoView({ block: "start" });
+    if (target === "overview") window.scrollTo(0, 0);
+    else if (active) active.scrollIntoView({ block: "start" });
     if (window.refreshRouteMaps) window.refreshRouteMaps(target);
   }
 

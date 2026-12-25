@@ -1,4 +1,4 @@
-const CACHE = "tokyo-family-guide-v16";
+const CACHE = "tokyo-family-guide-v17";
 const FILES = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const FILES = [
   "./app.js",
   "./routes.js",
   "./maps.js",
+  "./weather.js",
   "./vendor/leaflet/leaflet.js",
   "./vendor/leaflet/leaflet.css",
   "./vendor/leaflet/images/layers.png",
@@ -22,7 +23,7 @@ const FILES = [
 function isFreshRequest(request) {
   if (request.mode === "navigate") return true;
   const path = new URL(request.url).pathname;
-  return path.endsWith("/") || path.endsWith("/index.html") || path.endsWith("/styles.css") || path.endsWith("/app.js") || path.endsWith("/routes.js") || path.endsWith("/maps.js");
+  return path.endsWith("/") || path.endsWith("/index.html") || path.endsWith("/styles.css") || path.endsWith("/app.js") || path.endsWith("/routes.js") || path.endsWith("/maps.js") || path.endsWith("/weather.js");
 }
 
 async function putCache(request, response) {
@@ -60,6 +61,10 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
+  if (url.hostname === "api.open-meteo.com") {
+    event.respondWith(fetch(event.request, { cache: "no-store" }));
+    return;
+  }
   if (url.origin !== self.location.origin) return;
   if (isFreshRequest(event.request)) {
     event.respondWith(networkFirst(event.request));
