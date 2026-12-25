@@ -259,7 +259,8 @@ h4 { font-size: 16px; margin: 14px 0 6px; }
   padding: 4px 0 4px 12px;
   margin: 12px 0;
 }
-.leg .maps {
+.leg .maps,
+.buy-link {
   display: inline-block;
   margin-top: 6px;
   background: var(--indigo);
@@ -269,6 +270,19 @@ h4 { font-size: 16px; margin: 14px 0 6px; }
   padding: 6px 12px;
   font-size: 13px;
 }
+.buy-link { margin: 6px 6px 0 0; }
+.ticket-board { display: grid; gap: 12px; margin: 12px 0 20px; }
+.ticket-group {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.ticket-group h4 { margin: 0 0 4px; color: var(--indigo); }
+.ticket-item { padding: 10px 0; border-top: 1px dashed var(--line); }
+.ticket-item strong { display: block; }
+.ticket-item p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.checklist a { white-space: nowrap; }
 .fare { color: var(--muted); font-size: 14px; }
 
 .food {
@@ -304,14 +318,16 @@ th { background: #efe6d6; color: var(--indigo); }
 
 .checklist { list-style: none; padding: 0; margin: 0; }
 .checklist li {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 4px 10px;
+  align-items: start;
   padding: 8px 0;
   border-bottom: 1px solid var(--line);
 }
 .checklist input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--vermilion); }
-.checklist label { cursor: pointer; }
+.checklist label { cursor: pointer; min-width: 0; }
+.checklist a { grid-column: 2; margin-left: 0; justify-self: start; }
 .checklist input:checked + label { color: var(--muted); text-decoration: line-through; }
 
 .tabs { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
