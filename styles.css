@@ -61,7 +61,7 @@ button, input { font: inherit; }
   z-index: 40;
   display: flex;
   align-items: flex-end;
-  min-height: 132px;
+  min-height: 168px;
   background-color: #8eb4d0;
   background-image:
     linear-gradient(180deg, rgba(255, 252, 246, 0.08), rgba(255, 252, 246, 0.38)),
@@ -146,36 +146,18 @@ h2 .jp-icon, h3 .jp-icon {
 .weather-strip {
   position: relative;
   z-index: 1;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 10px 16px 0;
-  padding-left: max(16px, env(safe-area-inset-left));
-  padding-right: max(16px, env(safe-area-inset-right));
+  margin: 8px 0 0;
+  padding: 0;
 }
 .weather-strip::before {
   content: "";
   position: absolute;
-  left: max(16px, env(safe-area-inset-left));
-  right: max(16px, env(safe-area-inset-right));
-  top: 8px;
-  bottom: 0;
-  background:
-    linear-gradient(180deg, rgba(255, 253, 248, 0.92), rgba(246, 241, 231, 0.88));
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: var(--shadow-soft);
+  inset: 0;
+  background: rgba(255, 253, 248, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
   pointer-events: none;
   z-index: -1;
-}
-.fuji-silhouette {
-  width: 118px;
-  height: 26px;
-  margin-left: auto;
-  margin-right: 8px;
-  color: var(--fuji);
-  opacity: 0.42;
-  pointer-events: none;
-  flex: 0 0 auto;
 }
 .weather-head,
 .weather-note,
@@ -875,13 +857,13 @@ footer.site {
 }
 
 @media (max-width: 759px) {
-  .topbar { min-height: 156px; background-position: center 32%; }
-  .weather-strip { padding-top: 8px; }
-  .weather-days { gap: 4px; padding: 0 8px 8px; }
-  .weather-day { padding: 5px 2px; }
+  .topbar { min-height: 0; background-position: center 32%; }
+  .weather-strip { margin-top: 6px; }
+  .weather-head { padding: 6px 8px 0; }
+  .weather-days { gap: 4px; margin-top: 6px; padding: 0 6px 6px; }
+  .weather-day { padding: 4px 2px; }
   .weather-day b, .weather-day span, .weather-day strong, .weather-day small { font-size: 11px; }
-  .weather-icon { font-size: 16px; }
-  .fuji-silhouette { width: 72px; height: 18px; margin-right: 6px; opacity: 0.38; }
+  .weather-icon { font-size: 15px; }
   .weather-head span { font-size: 12px; }
   .wrap { padding-top: 8px; }
   h2 { font-size: 24px; }

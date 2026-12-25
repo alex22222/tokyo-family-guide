@@ -39,21 +39,19 @@
         <a href="#prep">清单</a>
         <a href="#budget">预算</a>
       </nav>
+      <section class="weather-strip" id="tokyo-weather" aria-live="polite">
+        <div class="weather-head">
+          <div>
+            <strong>东京天气</strong>
+            <span id="weather-now">正在更新</span>
+          </div>
+          <button type="button" id="weather-refresh">刷新</button>
+        </div>
+        <p class="weather-note" id="weather-note" hidden></p>
+        <div class="weather-days" id="weather-days"></div>
+      </section>
     </div>
   </header>
-
-  <section class="weather-strip" id="tokyo-weather" aria-live="polite">
-    <div class="weather-head">
-      <div>
-        <strong>东京天气</strong>
-        <span id="weather-now">正在更新</span>
-      </div>
-      <svg class="fuji-silhouette" viewBox="0 0 220 48" aria-hidden="true"><path d="M0 40 L48 40 L78 16 L92 28 L110 8 L128 28 L146 18 L176 40 L220 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M102 16 L110 8 L118 16" fill="currentColor" opacity="0.45"/></svg>
-      <button type="button" id="weather-refresh">刷新</button>
-    </div>
-    <p class="weather-note" id="weather-note" hidden></p>
-    <div class="weather-days" id="weather-days"></div>
-  </section>
 
   <main class="wrap">
     <!-- OVERVIEW -->
