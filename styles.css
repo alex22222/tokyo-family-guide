@@ -186,6 +186,17 @@ h4 { font-size: 16px; margin: 14px 0 6px; }
   gap: 12px;
 }
 .stat-grid { grid-template-columns: repeat(2, 1fr); margin: 16px 0; }
+.total-grid { display: grid; gap: 12px; margin: 16px 0; }
+.total-card {
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.total-card b { display: block; color: var(--indigo); }
+.total-card strong { display: block; margin: 6px 0; font-size: 24px; color: var(--vermilion); }
+.total-card span { color: var(--muted); font-size: 14px; }
 .card {
   background: var(--paper);
   border: 1px solid var(--line);
@@ -490,6 +501,7 @@ footer.site {
 
 @media (min-width: 760px) {
   .stat-grid { grid-template-columns: repeat(4, 1fr); }
+  .total-grid { grid-template-columns: 1fr 1fr; }
   .grid-2 { grid-template-columns: 1fr 1fr; }
   .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
   .day-jump { grid-template-columns: 1fr 1fr; }
