@@ -12,7 +12,7 @@
 
   function route() {
     const id = (location.hash || "#overview").slice(1);
-    showView(id);
+    showView(id === "day7" ? "day6" : id);
   }
 
   window.addEventListener("hashchange", route);
