@@ -1,4 +1,4 @@
-const CACHE = "tokyo-family-guide-v20";
+const CACHE = "tokyo-family-guide-v21";
 const FILES = [
   "./",
   "./index.html",
@@ -17,7 +17,8 @@ const FILES = [
   "./apple-touch-icon.png",
   "./icon-192.png",
   "./icon-512.png",
-  "./og.jpg"
+  "./og.jpg",
+  "./header-fuji.jpg"
 ];
 
 function isFreshRequest(request) {

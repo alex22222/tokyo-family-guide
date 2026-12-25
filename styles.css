@@ -59,66 +59,42 @@ button, input { font: inherit; }
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(30, 58, 95, 0.96);
-  color: #FAF6EF;
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(250, 246, 239, 0.1);
+  display: flex;
+  align-items: flex-end;
+  min-height: 132px;
+  background-color: #8eb4d0;
+  background-image:
+    linear-gradient(180deg, rgba(255, 252, 246, 0.08), rgba(255, 252, 246, 0.38)),
+    url("header-fuji.jpg");
+  background-size: cover;
+  background-position: center 36%;
+  color: var(--ink);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
   padding-top: env(safe-area-inset-top);
 }
 .topbar-inner {
+  width: 100%;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 10px 16px 8px;
+  padding: 10px 16px 10px;
   padding-left: max(16px, env(safe-area-inset-left));
   padding-right: max(16px, env(safe-area-inset-right));
 }
-.brand-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #FAF6EF;
-  text-decoration: none;
-  font-family: var(--serif);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-.brand-mark {
-  width: 28px;
-  height: 28px;
-  flex: 0 0 auto;
-  color: #F3C7BE;
-}
-.brand small {
-  display: block;
-  font-family: var(--font);
-  font-weight: 400;
-  opacity: 0.78;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-}
 .nav-scroll {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  overflow-x: auto;
-  padding: 8px 0 4px;
-  scrollbar-width: none;
+  padding: 2px 0;
 }
-.nav-scroll::-webkit-scrollbar { display: none; }
 .nav-scroll a {
   flex: 0 0 auto;
-  color: #FAF6EF;
+  color: var(--ink);
   text-decoration: none;
   font-size: 13px;
   padding: 5px 10px;
   border-radius: 4px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(250, 246, 239, 0.12);
+  background: rgba(255, 253, 248, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.75);
   transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 .nav-scroll a[href^="#day"] {
@@ -899,6 +875,7 @@ footer.site {
 }
 
 @media (max-width: 759px) {
+  .topbar { min-height: 156px; background-position: center 32%; }
   .weather-strip { padding-top: 8px; }
   .weather-days { gap: 4px; padding: 0 8px 8px; }
   .weather-day { padding: 5px 2px; }
