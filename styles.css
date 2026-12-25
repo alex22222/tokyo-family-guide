@@ -47,11 +47,14 @@ button, input { font: inherit; }
   color: #f6f1e7;
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-top: env(safe-area-inset-top);
 }
 .topbar-inner {
   max-width: 1120px;
   margin: 0 auto;
   padding: 10px 16px 8px;
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
 }
 .brand-row {
   display: flex;
@@ -108,7 +111,9 @@ button, input { font: inherit; }
 .wrap {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 18px 16px 80px;
+  padding: 18px 16px calc(80px + env(safe-area-inset-bottom));
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
 }
 
 .hero {
@@ -365,7 +370,7 @@ footer.site {
 }
 
 @media print {
-  .topbar, .print-btn, .icon-btn, .skip { display: none !important; }
+  .topbar, .print-btn, .icon-btn, .skip, #safariHint { display: none !important; }
   .view { display: block !important; break-before: page; }
   body { background: #fff; }
   .hero, .card, .food article { box-shadow: none; }
