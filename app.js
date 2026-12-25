@@ -61,12 +61,14 @@
   const packSaved = JSON.parse(localStorage.getItem(packKey) || "{}");
   const packBoxes = Array.from(document.querySelectorAll(".pack-list input[type=checkbox]"));
   const packProgress = document.getElementById("pack-progress");
+  const packMeter = document.getElementById("pack-meter-fill");
   const packReset = document.getElementById("pack-reset");
 
   function syncPackProgress() {
     if (!packProgress) return;
     const done = packBoxes.filter((box) => box.checked).length;
     packProgress.textContent = "已装好 " + done + " / " + packBoxes.length;
+    if (packMeter) packMeter.style.width = (packBoxes.length ? (done / packBoxes.length) * 100 : 0) + "%";
   }
 
   packBoxes.forEach((box) => {

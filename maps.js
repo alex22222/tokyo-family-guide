@@ -74,7 +74,7 @@
       const mx = (p.x + q.x) / 2;
       const my = (p.y + q.y) / 2;
       const angle = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
-      return '<polygon points="-6,-4 7,0 -6,4" transform="translate(' + mx.toFixed(1) + " " + my.toFixed(1) + ") rotate(" + angle.toFixed(1) + ')" fill="#1b2a4a"></polygon>';
+      return '<polygon points="-6,-4 7,0 -6,4" transform="translate(' + mx.toFixed(1) + " " + my.toFixed(1) + ") rotate(" + angle.toFixed(1) + ')" fill="#1E3A5F"></polygon>';
     }).join("");
     const marks = stops.map((stop, i) => {
       const p = pts[i];
@@ -85,7 +85,7 @@
     }).join("");
     svg.setAttribute("viewBox", "0 0 " + width + " " + height);
     svg.innerHTML = '<rect width="640" height="360" fill="#f7f1e6"></rect>' +
-      '<polyline points="' + line + '" fill="none" stroke="#c4452d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline>' +
+      '<polyline points="' + line + '" fill="none" stroke="#C83E2B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline>' +
       arrows + marks +
       '<text class="fallback-caption" x="16" y="348">顺序示意图，按当天游玩先后连接，不是精确道路。</text>';
   }
@@ -282,7 +282,7 @@
     const map = L.map(canvas, { scrollWheelZoom: false, attributionControl: true });
     addTiles(map, entry);
     const points = routePoints(entry.route);
-    L.polyline(points, { color: "#c4452d", weight: 4, opacity: 0.92 }).addTo(map);
+    L.polyline(points, { color: "#C83E2B", weight: 4, opacity: 0.92 }).addTo(map);
     points.slice(0, -1).forEach((point, index) => {
       const next = points[index + 1];
       const mid = [(point[0] + next[0]) / 2, (point[1] + next[1]) / 2];
