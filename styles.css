@@ -832,6 +832,27 @@ details.fold summary {
 .day-card.tone-5 .day-card-main strong { border-color: rgba(61, 122, 140, 0.45); color: #2C5C6A; background: rgba(61, 122, 140, 0.06); }
 .day-card.tone-6 .day-card-main strong { border-color: rgba(176, 137, 72, 0.5); color: #7A5C2C; background: rgba(176, 137, 72, 0.08); }
 .day-card-main span { color: var(--ink); }
+.day-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: var(--indigo);
+  font-size: 13px;
+  font-weight: 600;
+}
+.food-pick {
+  border-color: rgba(200, 62, 43, 0.35);
+  box-shadow: var(--shadow-soft);
+}
+.food-pick h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--indigo);
+}
 .day-xhs {
   display: flex;
   flex-wrap: wrap;
