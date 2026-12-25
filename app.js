@@ -56,6 +56,38 @@
     });
   });
 
+  const packKey = "tokyo-family-guide-pack-v1";
+  const packSaved = JSON.parse(localStorage.getItem(packKey) || "{}");
+  const packBoxes = Array.from(document.querySelectorAll(".pack-list input[type=checkbox]"));
+  const packProgress = document.getElementById("pack-progress");
+  const packReset = document.getElementById("pack-reset");
+
+  function syncPackProgress() {
+    if (!packProgress) return;
+    const done = packBoxes.filter((box) => box.checked).length;
+    packProgress.textContent = "已装好 " + done + " / " + packBoxes.length;
+  }
+
+  packBoxes.forEach((box) => {
+    if (packSaved[box.id]) box.checked = true;
+    box.addEventListener("change", () => {
+      packSaved[box.id] = box.checked;
+      localStorage.setItem(packKey, JSON.stringify(packSaved));
+      syncPackProgress();
+    });
+  });
+  syncPackProgress();
+  if (packReset) {
+    packReset.addEventListener("click", () => {
+      packBoxes.forEach((box) => {
+        box.checked = false;
+        packSaved[box.id] = false;
+      });
+      localStorage.setItem(packKey, JSON.stringify(packSaved));
+      syncPackProgress();
+    });
+  }
+
   if ("serviceWorker" in navigator) {
     const hadController = Boolean(navigator.serviceWorker.controller);
     let refreshing = false;
