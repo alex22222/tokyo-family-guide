@@ -185,7 +185,7 @@ h2 .jp-icon, h3 .jp-icon {
 }
 .seal-gold {
   border-color: var(--gold);
-  color: #8A6730;
+  color: #6E5224;
   background: rgba(176, 137, 72, 0.1);
   box-shadow: inset 0 0 0 1px rgba(176, 137, 72, 0.16);
 }
