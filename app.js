@@ -2,11 +2,41 @@
   const views = Array.from(document.querySelectorAll(".view"));
   const navLinks = Array.from(document.querySelectorAll(".nav-scroll a"));
   const topbar = document.querySelector(".topbar");
+  const headerToggle = document.getElementById("header-toggle");
+  const weatherStrip = document.getElementById("tokyo-weather");
+  const headerKey = "tokyo-family-guide-header-v1";
 
   function syncHeaderOffset() {
     if (!topbar) return;
     const height = Math.ceil(topbar.getBoundingClientRect().height);
     document.documentElement.style.setProperty("--header-offset", height + 16 + "px");
+  }
+
+  function setHeaderCollapsed(collapsed) {
+    document.documentElement.classList.toggle("header-collapsed", collapsed);
+    if (topbar) topbar.classList.toggle("is-collapsed", collapsed);
+    if (headerToggle) {
+      headerToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      const label = headerToggle.querySelector(".header-toggle-text");
+      if (label) label.textContent = collapsed ? "展开天气" : "收起顶部与天气";
+    }
+    if (weatherStrip) {
+      weatherStrip.setAttribute("aria-hidden", collapsed ? "true" : "false");
+      if (collapsed) weatherStrip.setAttribute("inert", "");
+      else weatherStrip.removeAttribute("inert");
+    }
+    try { localStorage.setItem(headerKey, collapsed ? "collapsed" : "expanded"); } catch (e) {}
+    syncHeaderOffset();
+  }
+
+  let headerCollapsed = false;
+  try { headerCollapsed = localStorage.getItem(headerKey) === "collapsed"; } catch (e) {}
+  setHeaderCollapsed(headerCollapsed);
+  if (headerToggle) {
+    headerToggle.addEventListener("click", () => {
+      headerCollapsed = !document.documentElement.classList.contains("header-collapsed");
+      setHeaderCollapsed(headerCollapsed);
+    });
   }
 
   function showView(id) {

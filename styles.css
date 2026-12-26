@@ -71,6 +71,53 @@ button, input { font: inherit; }
   color: var(--ink);
   border-bottom: 1px solid rgba(255, 255, 255, 0.45);
   padding-top: env(safe-area-inset-top);
+  transition: min-height 0.28s ease, background-color 0.28s ease;
+}
+.header-toggle-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 6px;
+}
+.header-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.94);
+  color: var(--indigo);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.header-toggle-icon {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.28s ease;
+}
+html.header-collapsed .topbar,
+.topbar.is-collapsed {
+  align-items: stretch;
+  min-height: 0;
+  background-color: #F7F1E6;
+  background-image: none;
+  border-bottom-color: var(--line);
+}
+html.header-collapsed .weather-strip,
+.topbar.is-collapsed .weather-strip {
+  max-height: 0;
+  margin: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border: 0;
+}
+html.header-collapsed .header-toggle-icon,
+.topbar.is-collapsed .header-toggle-icon {
+  transform: rotate(180deg);
 }
 .topbar-inner {
   width: 100%;
@@ -148,6 +195,10 @@ h2 .jp-icon, h3 .jp-icon {
   z-index: 1;
   margin: 8px 0 0;
   padding: 0;
+  max-height: 360px;
+  opacity: 1;
+  overflow: hidden;
+  transition: max-height 0.28s ease, opacity 0.22s ease, margin 0.28s ease;
 }
 .weather-strip::before {
   content: "";
@@ -354,7 +405,59 @@ h4 { font-size: 16px; margin: 14px 0 6px; }
   padding: 10px 12px;
 }
 .day-overview b { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+.shop-note { margin: 14px 0; }
+.shop-note h3 { margin-top: 0; }
+.shop-note p { margin: 8px 0 0; }
 
+.day-highlights {
+  margin: 12px 0 4px;
+  padding: 12px 14px;
+  background: #FBF6EA;
+  border: 1.5px solid #D9C49A;
+  border-left: 4px solid var(--gold);
+  border-radius: 12px;
+}
+.day-highlights-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: #6E5224;
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.day-highlights ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.day-highlights li {
+  flex: 1 1 180px;
+  margin: 0;
+  padding: 8px 10px;
+  background: #FFFDF8;
+  border: 1px solid #E6D3A8;
+  border-radius: 10px;
+  color: #3F3424;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+.day-hl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: #5C4818;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.45;
+}
 .timeline { list-style: none; padding: 0; margin: 0; }
 .timeline li {
   display: grid;
@@ -362,6 +465,31 @@ h4 { font-size: 16px; margin: 14px 0 6px; }
   gap: 10px;
   padding: 10px 0;
   border-bottom: 1px dashed var(--line);
+}
+.timeline li.is-highlight {
+  margin: 6px 0;
+  padding: 10px 10px 10px 12px;
+  background: #FBF6EA;
+  border: 1px solid #E6D3A8;
+  border-left: 4px solid var(--gold);
+  border-bottom: 1px solid #E6D3A8;
+  border-radius: 10px;
+}
+.hl-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 6px;
+  padding: 0 6px;
+  border: 1.5px solid #8A6730;
+  border-radius: 3px;
+  background: rgba(176, 137, 72, 0.12);
+  color: #6E5224;
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  vertical-align: 1px;
 }
 .time {
   color: var(--vermilion);
@@ -628,6 +756,7 @@ details.fold summary {
 .route-fallback circle.k-start, .route-fallback circle.k-hotel { fill: #1E3A5F; }
 .route-fallback circle.k-end { fill: #2F6B4F; }
 .route-fallback circle.k-sight { fill: #C83E2B; }
+.route-fallback circle.k-shop { fill: #2F6B4F; }
 .route-fallback circle.k-food { fill: #B08948; }
 .route-fallback circle.k-transit { fill: #3D5A80; }
 .route-marker, .route-dir { background: transparent; border: 0; }
@@ -647,6 +776,7 @@ details.fold summary {
 .route-marker.k-start span, .route-marker.k-hotel span, .route-legend .k-start, .route-legend .k-hotel { background: #1E3A5F; }
 .route-marker.k-end span, .route-legend .k-end { background: #2F6B4F; }
 .route-marker.k-sight span, .route-legend .k-sight { background: #C83E2B; }
+.route-marker.k-shop span, .route-legend .k-shop { background: #2F6B4F; }
 .route-marker.k-food span, .route-legend .k-food { background: #B08948; }
 .route-marker.k-transit span, .route-legend .k-transit { background: #3D5A80; }
 .route-dir span {
@@ -688,6 +818,7 @@ details.fold summary {
   background: #1E3A5F;
 }
 .route-chip.k-sight b { background: #C83E2B; }
+.route-chip.k-shop b { background: #2F6B4F; }
 .route-chip.k-food b { background: #B08948; }
 .route-chip.k-transit b { background: #3D5A80; }
 .route-chip.k-end b { background: #2F6B4F; }
@@ -854,10 +985,25 @@ footer.site {
   .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
   .day-overview { grid-template-columns: repeat(3, 1fr); }
   .route-map-wrap { height: 460px; }
+  .day-highlights ul { flex-wrap: nowrap; }
 }
 
 @media (max-width: 759px) {
   .topbar { min-height: 0; background-position: center 32%; }
+  .header-toggle { width: 100%; }
+  html.header-collapsed .header-toggle,
+  .topbar.is-collapsed .header-toggle {
+    width: auto;
+    min-height: 36px;
+    margin-left: auto;
+  }
+  html.header-collapsed .nav-scroll,
+  .topbar.is-collapsed .nav-scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
   .weather-strip { margin-top: 6px; }
   .weather-head { padding: 6px 8px 0; }
   .weather-days { gap: 4px; margin-top: 6px; padding: 0 6px 6px; }
@@ -868,10 +1014,14 @@ footer.site {
   .wrap { padding-top: 8px; }
   h2 { font-size: 24px; }
   .day-card-main span { flex: 1 1 100%; }
+  .timeline li { grid-template-columns: 78px 1fr; }
+  .timeline li.is-highlight { padding: 10px 8px 10px 10px; }
+  .day-highlights li { flex-basis: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .topbar, .weather-strip, .header-toggle-icon,
   .day-card, .pack-meter i, .checklist input, .pack-list input, .nav-scroll a {
     transition: none;
   }

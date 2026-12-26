@@ -4,6 +4,7 @@
     end: "终点",
     hotel: "酒店",
     sight: "景点",
+    shop: "购物",
     food: "用餐",
     transit: "换乘"
   };
@@ -130,7 +131,7 @@
     }).join("");
     block.innerHTML =
       '<div class="route-head"><h3>当日游玩路线</h3><p>按顺序走。点编号可看这一站做什么、怎么过来。</p>' +
-      '<p class="route-legend"><span class="k-start">起点</span><span class="k-sight">景点</span><span class="k-food">用餐</span><span class="k-transit">换乘</span><span class="k-hotel">酒店</span><span class="k-end">终点</span></p></div>' +
+      '<p class="route-legend"><span class="k-start">起点</span><span class="k-sight">景点</span><span class="k-shop">购物</span><span class="k-food">用餐</span><span class="k-transit">换乘</span><span class="k-hotel">酒店</span><span class="k-end">终点</span></p></div>' +
       '<div class="route-map-wrap">' +
         '<div class="route-leaflet" role="application" aria-label="' + route.title + '"></div>' +
         '<svg class="route-fallback" role="img" aria-label="' + route.title + '顺序示意图"></svg>' +

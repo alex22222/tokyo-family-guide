@@ -21,11 +21,24 @@
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      if (localStorage.getItem("tokyo-family-guide-header-v1") === "collapsed") {
+        document.documentElement.classList.add("header-collapsed");
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <a class="skip" href="#overview">跳到正文</a>
   <header class="topbar">
     <div class="topbar-inner">
+      <div class="header-toggle-row">
+        <button type="button" class="header-toggle" id="header-toggle" aria-expanded="true" aria-controls="tokyo-weather">
+          <span class="header-toggle-text">收起顶部与天气</span>
+          <svg class="header-toggle-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
       <nav class="nav-scroll" aria-label="行程导航">
         <a href="#overview">总览</a>
         <a href="#day1">Day 1</a>
@@ -61,37 +74,49 @@
       <div class="day-jump">
         <div class="day-card tone-1">
           <a class="day-card-main" href="#day1"><svg class="jp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16c3-3 6-3 9 0s6 3 9 0M4 19h16M7 8h10l2 5H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Day 1 · 1/27 周三</strong><span>羽田抵达 + 半日台场</span></a>
+          <p class="day-hl"><span class="seal seal-gold">亮点</span> 百合海鸥线车头海景 · 台场自由女神与彩虹大桥</p>
           <p class="day-pick"><span class="seal">推荐</span> 晚餐 · 台场 Aqua City 等商场</p>
           <p class="day-xhs"><span>小红书</span><a href="https://www.xiaohongshu.com/explore/64b9813a00000000100338de" target="_blank" rel="noopener noreferrer">儿童地铁卡</a><a href="https://www.xiaohongshu.com/explore/64b4c555000000001c00e83c" target="_blank" rel="noopener noreferrer">羽田进市区</a><a href="https://www.xiaohongshu.com/search_result?keyword=%E5%8F%B0%E5%9C%BA+%E7%99%BE%E5%90%88%E6%B5%B7%E9%B8%A5%E7%BA%BF+%E4%BA%B2%E5%AD%90" target="_blank" rel="noopener noreferrer">台场半日</a><a href="https://www.xiaohongshu.com/search_result?keyword=%E7%BE%BD%E7%94%B0%E6%9C%BA%E5%9C%BA+%E5%84%BF%E7%AB%A5%E8%A5%BF%E7%93%9C%E5%8D%A1+%E5%8F%B0%E5%9C%BA" target="_blank" rel="noopener noreferrer">搜索更多</a></p>
         </div>
         <div class="day-card tone-2">
           <a class="day-card-main" href="#day2"><svg class="jp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8l1 4H7zM9 8v9M15 8v9M7 17h10M12 17v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Day 2 · 1/28 周四</strong><span>浅草 + 秋叶原（轻松版）</span></a>
+          <p class="day-hl"><span class="seal seal-gold">亮点</span> 浅草寺与 8 楼免费展望台 · 下午秋叶原或上野二选一</p>
           <p class="day-pick"><span class="seal">推荐</span> 午餐 · 大黒家天妇罗</p>
           <p class="day-xhs"><span>小红书</span><a href="https://www.xiaohongshu.com/explore/699918900000000028022d1c" target="_blank" rel="noopener noreferrer">浅草雷门</a><a href="https://www.xiaohongshu.com/explore/69a40345000000000e03d2b3" target="_blank" rel="noopener noreferrer">浅草打卡</a><a href="https://www.xiaohongshu.com/explore/6a917cf9000000000303d592" target="_blank" rel="noopener noreferrer">秋叶原手办</a><a href="https://www.xiaohongshu.com/search_result?keyword=%E6%B5%85%E8%8D%89%E5%AF%BA+%E4%B8%8A%E9%87%8E+%E7%A7%8B%E5%8F%B6%E5%8E%9F+%E4%BA%B2%E5%AD%90" target="_blank" rel="noopener noreferrer">搜索更多</a></p>
         </div>
         <div class="day-card tone-4">
           <a class="day-card-main" href="#day3"><svg class="jp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 L9 9 L12 13 L15 7 L21 18 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Day 3 · 1/29 周五</strong><span>富士山河口湖</span></a>
+          <p class="day-hl"><span class="seal seal-gold">亮点</span> 富士回游直达 · 日川时计店街景 · 河口湖富士山全景</p>
           <p class="day-pick"><span class="seal">推荐</span> 午餐 · ほうとう不动 站前店</p>
           <p class="day-xhs"><span>小红书</span><a href="https://www.xiaohongshu.com/explore/69b63725000000001d01d336" target="_blank" rel="noopener noreferrer">富士交通</a><a href="https://www.xiaohongshu.com/explore/64a7fe58000000003102f257" target="_blank" rel="noopener noreferrer">河口湖一日游</a><a href="https://www.xiaohongshu.com/explore/68d13b18000000001301fe0c" target="_blank" rel="noopener noreferrer">包车避坑</a><a href="https://www.xiaohongshu.com/search_result?keyword=%E5%AF%8C%E5%A3%AB%E5%9B%9E%E6%B8%B8+%E4%B8%8B%E5%90%89%E7%94%B0+%E6%B2%B3%E5%8F%A3%E6%B9%96+%E4%B8%80%E6%97%A5%E6%B8%B8" target="_blank" rel="noopener noreferrer">搜索更多</a></p>
         </div>
         <div class="day-card tone-3">
-          <a class="day-card-main" href="#day4"><svg class="jp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16M6 11v8M18 11v8M8 7h8l1.5 4h-11z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Day 4 · 1/30 周六</strong><span>明治神宫 + 原宿 + 涩谷 PARCO + SHIBUYA SKY</span></a>
+          <a class="day-card-main" href="#day4"><svg class="jp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16M6 11v8M18 11v8M8 7h8l1.5 4h-11z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Day 4 · 1/30 周六</strong><span>明治神宫 + 原宿 + 涩谷购物 + SHIBUYA SKY</span></a>
+          <p class="day-hl"><span class="seal seal-gold">亮点</span> 明治神宫 · KEEN / mont-bell / 唐吉诃德 · SHIBUYA SKY</p>
           <p class="day-pick"><span class="seal">推荐</span> 午餐 · まい泉 青山本店</p>
           <p class="day-xhs"><span>小红书</span><a href="https://www.xiaohongshu.com/explore/69f48a8b000000001f0045fc" target="_blank" rel="noopener noreferrer">涩谷遛娃</a><a href="https://www.xiaohongshu.com/explore/68411d84000000002100fe6f" target="_blank" rel="noopener noreferrer">PARCO 逛店</a><a href="https://www.xiaohongshu.com/explore/64ca4d32000000000b028a6d" target="_blank" rel="noopener noreferrer">SKY 注意</a><a href="https://www.xiaohongshu.com/search_result?keyword=%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AB+%E6%B6%A9%E8%B0%B7PARCO+SHIBUYA+SKY" target="_blank" rel="noopener noreferrer">搜索更多</a></p>
         </div>
         <div class="day-card tone-5">
           <a class="day-card-main" href="#day5"><svg class="jp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3-3 6-3 9 0s6 3 9 0M4 18h16M7 11h10v4H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Day 5 · 1/31 周日</strong><span>镰仓江之电</span></a>
+          <p class="day-hl"><span class="seal seal-gold">亮点</span> 江之电海景 · 镰仓高校前 · 江之岛</p>
           <p class="day-pick"><span class="seal">推荐</span> 午餐 · お料理 とみやま</p>
           <p class="day-xhs"><span>小红书</span><a href="https://www.xiaohongshu.com/explore/674b1644000000000702bb03" target="_blank" rel="noopener noreferrer">镰仓顺路</a><a href="https://www.xiaohongshu.com/explore/6463aec90000000027012dd5" target="_blank" rel="noopener noreferrer">湘南单轨</a><a href="https://www.xiaohongshu.com/explore/6abc9088000000001203f69f" target="_blank" rel="noopener noreferrer">镰仓一日游</a><a href="https://www.xiaohongshu.com/search_result?keyword=%E9%95%B0%E4%BB%93+%E6%B1%9F%E4%B9%8B%E7%94%B5+%E6%B9%98%E5%8D%97%E5%8D%95%E8%BD%A8+%E4%B8%80%E6%97%A5%E6%B8%B8" target="_blank" rel="noopener noreferrer">搜索更多</a></p>
         </div>
         <div class="day-card tone-6">
           <a class="day-card-main" href="#day6"><svg class="jp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h11l5-3 2 1-4 4H3zM6 15v3M16 15v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><strong>Day 6 · 2/1 周一</strong><span>退房去羽田 + MU538 返程</span></a>
+          <p class="day-hl"><span class="seal seal-gold">亮点</span> 羽田 T3 江户小路 · 107/147 登机口皮卡丘限定贩卖机</p>
           <p class="day-pick"><span class="seal">推荐</span> 午餐 · 和豚 かつ仙</p>
           <p class="day-xhs"><span>小红书</span><a href="https://www.xiaohongshu.com/explore/6a61f66d00000000010022b4" target="_blank" rel="noopener noreferrer">东京伴手礼</a><a href="https://www.xiaohongshu.com/explore/69c26159000000002301ed1f" target="_blank" rel="noopener noreferrer">2026 囤货</a><a href="https://www.xiaohongshu.com/explore/6488212a00000000140241c6" target="_blank" rel="noopener noreferrer">羽田航站楼</a><a href="https://www.xiaohongshu.com/search_result?keyword=%E7%BE%BD%E7%94%B0%E6%9C%BA%E5%9C%BAT3+%E5%85%8D%E7%A8%8E%E5%BA%97+%E4%BC%B4%E6%89%8B%E7%A4%BC+%E9%80%80%E7%A8%8E" target="_blank" rel="noopener noreferrer">搜索更多</a></p>
         </div>
       </div>
       <p class="small swap-note"><span class="seal">晴天优先</span> Day 3 富士山可与 Day 4 或 Day 5 按天气互换。</p>
       <p class="small"><a href="#tax">日本退税攻略（2026 年 11 月新政版）</a>：店里先付含税价，离境先做海关确认，再托运行李。</p>
+      <div class="card shop-note">
+        <h3>必逛购物</h3>
+        <p>Day 4 周六三本护照随身，按顺路一次逛完：原宿 KEEN GARAGE HARAJUKU、涩谷 mont-bell 涩谷店、晚饭后的 MEGA 唐吉诃德涩谷本店。大包小包留到看完 SHIBUYA SKY 并吃过晚饭再买，不用拎着重物逛景点。</p>
+        <p>mont-bell 涩谷店和品川店免税都用 Pie VAT App，可提前装好，或到店后按指引操作。两家都按 2026 年 11 月 1 日起的规则：先付含税价，离境做海关确认后再退税。</p>
+        <p>若 Day 4 在涩谷没买齐、缺码，或不想一次拎太多，回品川酒店前可顺路到 mont-bell 品川店补货。港区高轮 4-8-4 モンベル高轮ビル 1F，品川站高轮口步行约 5 分钟。平日 11:00–21:00，周末及节假日 10:00–20:00。Day 2 回酒店若还早，也可以只补缺的尺码，仍须 19:00 前回到酒店。</p>
+      </div>
 
       <h3><svg class="jp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 L9 9 L12 13 L15 7 L21 18 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>富士山不包车交通方案</h3>
       <div class="fuji-plan">
@@ -192,7 +217,7 @@
       <ul class="checklist">
         <li><input id="o1" type="checkbox"><label for="o1">2026-12-29（周二）北京时间 09:00（日本时间 10:00）：抢 1/29 周五 JR 富士回游指定席。去程买到下吉田，不要买到河口湖；返程从河口湖买。若按天气改到 1/30 周六，则在 12-30 北京时间 09:00 抢；若改到 1/31 周日，则在 12-31 同一时间抢。也可提前预约高速巴士，或订可免费取消的富士山包车。</label> <a href="https://www.eki-net.com/en/jreast-train-reservation/Top/Index" target="_blank" rel="noopener noreferrer">JR-EAST 订票</a></li>
         <li><input id="o2" type="checkbox"><label for="o2">2027-01-15（周五）北京时间 23:00：抢 1/30 周六 SHIBUYA SKY 日落或傍晚场门票。SHIBUYA SKY 提前两周放票。大人票网上买，孩子的小人票当天窗口买。海外票入场要核验护照。</label> <a href="https://www.shibuya-scramble-square.com/sky/multilingual-notice/zh-cn/" target="_blank" rel="noopener noreferrer">SKY 购票说明</a></li>
-        <li><input id="o3" type="checkbox"><label for="o3">若在市区做退税购物：同店同日未税满 5,000 日元，结账出示护照并登记退款方式。旅途中要吃或用的东西单独结账。完整步骤见退税页。</label> <a href="#tax">退税攻略</a></li>
+        <li><input id="o3" type="checkbox"><label for="o3">若在市区做退税购物：同店同日未税满 5,000 日元，结账出示护照并登记退款方式。mont-bell 涩谷店和品川店用 Pie VAT App，可提前装好。旅途中要吃或用的东西单独结账。完整步骤见退税页。</label> <a href="#tax">退税攻略</a></li>
       </ul>
       <h4>证件与入境</h4>
       <ul class="checklist">
@@ -287,6 +312,13 @@
     <!-- DAY 1 -->
     <section class="view tone-1" id="day1">
       <h2><svg class="jp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16c3-3 6-3 9 0s6 3 9 0M4 19h16M7 8h10l2 5H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>★ Day 1 · 1月27日 周三 · 羽田抵达与半日台场</h2>
+      <div class="day-highlights">
+        <p class="day-highlights-label"><span class="seal seal-gold">今日亮点</span></p>
+        <ul>
+          <li>百合海鸥线车头看彩虹大桥和东京湾</li>
+          <li>台场海边自由女神与彩虹大桥</li>
+        </ul>
+      </div>
       <div class="card day-overview">
         <div><b>主题</b>羽田落地、办儿童卡、入住后去台场</div>
         <div><b>节奏</b>中等。13:30 落地，傍晚去台场</div>
@@ -338,8 +370,8 @@
         <li><span class="time">14:50–15:20</span><div>京急快特或特急到品川，快特大约 13 分钟。再打车或步行去东京万豪酒店。</div></li>
         <li><span class="time">15:30 前后</span><div>办理入住。房间未好就先把行李寄存在前台。确认明早去品川是走路、接驳车还是打车。</div></li>
         <li><span class="time">15:30–16:10</span><div>休整。出关若明显晚于 14:45，今晚只在酒店附近吃饭，不去台场。</div></li>
-        <li><span class="time">16:10–16:40</span><div>酒店到品川，JR 到新桥约 7 分钟，再坐百合海鸥线到台场。尽量坐车头第一排。</div></li>
-        <li><span class="time">16:40–17:20</span><div>台场站下车，趁天亮看海边自由女神与彩虹大桥。冬天日落早，先拍海边，再进商场。</div></li>
+        <li class="is-highlight"><span class="time">16:10–16:40</span><div><span class="hl-badge">亮点</span>酒店到品川，JR 到新桥约 7 分钟，再坐百合海鸥线到台场。尽量坐车头第一排。</div></li>
+        <li class="is-highlight"><span class="time">16:40–17:20</span><div><span class="hl-badge">亮点</span>台场站下车，趁天亮看海边自由女神与彩虹大桥。冬天日落早，先拍海边，再进商场。</div></li>
         <li><span class="time">17:20–19:20</span><div>逛主力商场 Aqua City 和 DiverCity Tokyo Plaza。Aqua City 品牌餐厅多，基本可直接进；3 楼 Bic Camera 可顺路看宝可梦卡牌。DiverCity 有哆啦A梦、哥斯拉等动漫周边商店。带娃可按兴趣和体力加逛 DECKS 的乐高探索中心或 Joypolis。日本科学未来馆官网写明 2026 年 10 月 1 日到 2027 年 4 月 22 日全馆休馆，这趟不要排。</div></li>
         <li><span class="time">19:20–20:20</span><div>晚餐在台场 Aqua City 等商场解决。吃完坐车回品川，再回酒店。</div></li>
       </ol>
@@ -406,6 +438,14 @@
     <!-- DAY 2 -->
     <section class="view tone-2" id="day2">
       <h2><svg class="jp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8l1 4H7zM9 8v9M15 8v9M7 17h10M12 17v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>★ Day 2 · 1月28日 周四 · 浅草 + 秋叶原（轻松版）</h2>
+      <div class="day-highlights">
+        <p class="day-highlights-label"><span class="seal seal-gold">今日亮点</span></p>
+        <ul>
+          <li>浅草文化观光中心 8 楼免费展望台</li>
+          <li>雷门、仲见世与浅草寺</li>
+          <li>下午秋叶原或上野轻松二选一</li>
+        </ul>
+      </div>
       <div class="warn">明天 1/29 去富士山 06:40 就要出发，今天务必早收工养精蓄锐。下午在秋叶原和上野之间二选一，不要两个都去。</div>
       <div class="card day-overview">
         <div><b>主题</b>浅草 + 秋叶原（轻松版）。下午也可改去上野动物园或科学博物馆</div>
@@ -440,9 +480,9 @@
       <h3>分时段</h3>
       <ol class="timeline">
         <li><span class="time">09:30 前后</span><div>酒店早餐后出门，不赶早。可坐平日接驳车参考 9:40 到品川，再直通浅草。赶不上就走北品川或打车。</div></li>
-        <li><span class="time">10:20–11:00</span><div>先上浅草文化观光中心 8 楼免费展望台，再进雷门、仲见世、宝藏门、本堂。孩子可以抽签、看五重塔。仲见世边走边吃，注意别挡路。和服体验不是今天重点，租衣会吃掉半天。顺路可看前川印傳。</div></li>
+        <li class="is-highlight"><span class="time">10:20–11:00</span><div><span class="hl-badge">亮点</span>先上浅草文化观光中心 8 楼免费展望台，再进雷门、仲见世、宝藏门、本堂。孩子可以抽签、看五重塔。仲见世边走边吃，注意别挡路。和服体验不是今天重点，租衣会吃掉半天。顺路可看前川印傳。</div></li>
         <li><span class="time">11:00–12:30</span><div>大黒家 11:00 开门后吃天妇罗或天丼。只收现金，不接受普通席预约。队太长就在浅草附近改吃定食，吃完再决定下午去哪。</div></li>
-        <li><span class="time">13:30–16:30</span><div>二选一，不要两个都去。默认直接去秋叶原，轻松逛 2–3 小时扭蛋、卡牌和动漫周边。热门手办容易溢价，别抱低价捡漏预期。避开成人楼层，给孩子定好预算，例如 3,000 日元。若改去上野，动物园和国立科学博物馆也只选一个：动物园 16:00 停止入园，博物馆 17:00 闭馆。博物馆周四开放，未满 18 岁常设展免费，成人 630 日元，三人 1,260 日元。动物园周四开放，小学生免费，成人 600 日元，三人 1,200 日元。</div></li>
+        <li class="is-highlight"><span class="time">13:30–16:30</span><div><span class="hl-badge">亮点</span>二选一，不要两个都去。默认直接去秋叶原，轻松逛 2–3 小时扭蛋、卡牌和动漫周边。热门手办容易溢价，别抱低价捡漏预期。避开成人楼层，给孩子定好预算，例如 3,000 日元。若改去上野，动物园和国立科学博物馆也只选一个：动物园 16:00 停止入园，博物馆 17:00 闭馆。博物馆周四开放，未满 18 岁常设展免费，成人 630 日元，三人 1,260 日元。动物园周四开放，小学生免费，成人 600 日元，三人 1,200 日元。</div></li>
         <li><span class="time">17:00 前后</span><div>收尾。在秋叶原或回品川站附近早吃晚饭。若下午选了上野，就在上野或品川吃。</div></li>
         <li><span class="time">18:30–19:00 前</span><div>回到东京万豪酒店。提前备好次日羽绒服、暖宝宝和充电宝，早点休息。明天 06:40 就要离开酒店去富士山。</div></li>
       </ol>
@@ -489,6 +529,8 @@
         <li>明天 1/29 去富士山 06:40 就要出发，今天务必早收工养精蓄锐。18:30–19:00 前回到酒店，提前备好次日羽绒服、暖宝宝和充电宝。</li>
         <li>下午秋叶原和上野二选一。科学博物馆和动物园都是周一闭馆；若今天改去上野，不要留到 Day 6 周一补看。</li>
         <li>秋叶原以体验氛围、扭蛋、动漫周边和 TCG 卡牌为主。热门手办容易溢价，别抱低价捡漏预期。避开成人楼层，给孩子定好预算。购物单独记账，不计入基础预算。</li>
+        <li>若急需少量日用品或零食，可顺路看唐吉诃德浅草店（台东区浅草 2-10，24 小时）或秋叶原店（千代田区外神田 4-3-3，24 小时）。只买当天要用的小件，大采购留到 Day 4 晚上涩谷本店，今天仍按 17:00 收尾。</li>
+        <li>回品川若还早，可顺路看 mont-bell 品川店补 Day 4 可能缺的尺码。港区高轮 4-8-4，平日 11:00–21:00，免税用 Pie VAT App。买完仍须 18:30–19:00 前回到酒店，不要把今天拖成购物日。</li>
         <li>前川印傳可顺路看，不必为联名款专程折返。</li>
       </ul>
       <h3>小红书参考攻略</h3>
@@ -503,6 +545,14 @@
     <!-- DAY 3 -->
     <section class="view tone-4" id="day3">
       <h2><svg class="jp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 L9 9 L12 13 L15 7 L21 18 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>★ Day 3 · 1月29日 周五 · 富士山河口湖</h2>
+      <div class="day-highlights">
+        <p class="day-highlights-label"><span class="seal seal-gold">今日亮点</span></p>
+        <ul>
+          <li>JR 富士回游直达下吉田</li>
+          <li>日川时计店街景，注意来车</li>
+          <li>河口湖与大石公园看富士山全景</li>
+        </ul>
+      </div>
       <div class="warn"><strong>Day 3 与 Day 4、Day 5 天气互换策略。</strong>1 月 27 日、28 日、29 日晚上查 <a href="https://see-fujisan.com/" target="_blank" rel="noopener">See Fuji 能见度预报</a> 和河口湖实时摄像头。默认 1 月 29 日周五去富士山，避开周末拥挤与堵车。若周五能见度差，而 1 月 30 日或 31 日晴、富士山能见度 6 分以上，就把富士山改到更晴的那天，并把那天原来的安排换到周五。三天都差，就改市区室内：丰洲 teamLab Planets，或银座、涩谷室内逛吃。SHIBUYA SKY 门票按购买日期使用，互换前先看票面日期。</div>
       <div class="card day-overview">
         <div><b>主题</b>冬季看富士山：新仓山、湖景、ほうとう</div>
@@ -552,11 +602,11 @@
       <ol class="timeline">
         <li><span class="time">06:40</span><div>东京万豪打车去品川，约 5 分钟。天冷且赶早班，不建议步行爬坡。</div></li>
         <li><span class="time">06:55–07:15</span><div>品川到新宿，JR 山手线外回约 20 分钟。</div></li>
-        <li><span class="time">早上</span><div>新宿坐富士回游，车票买到下吉田。在下吉田下车，上车核对车厢号。发车时刻以购票页为准。</div></li>
-        <li><span class="time">下车后–11:20</span><div>步行约 25 分钟到新仓山浅间公园和忠灵塔。趁上午光好人少。台阶冬季防滑，孩子累了可在中段拍。日川时计店马路机位看来车，拍完就走。</div></li>
+        <li class="is-highlight"><span class="time">早上</span><div><span class="hl-badge">亮点</span>新宿坐富士回游，车票买到下吉田。在下吉田下车，上车核对车厢号。发车时刻以购票页为准。</div></li>
+        <li class="is-highlight"><span class="time">下车后–11:20</span><div><span class="hl-badge">亮点</span>步行约 25 分钟到新仓山浅间公园和忠灵塔。趁上午光好人少。台阶冬季防滑，孩子累了可在中段拍。日川时计店马路机位看来车，拍完就走。</div></li>
         <li><span class="time">午前</span><div>下吉田坐富士急行线到河口湖站，约 12 分钟。罗森排队久就跳过，改去 Gateway Fujiyama 和 FUJISAN PLAZA。</div></li>
         <li><span class="time">11:45–12:50</span><div>午餐：车站对面的ほうとう不动河口湖站前店。河口湖北本店改为备选。</div></li>
-        <li><span class="time">13:10–14:40</span><div>红线周游巴士去大石公园看湖景富士山，河口湖自然生活馆进屋取暖、买伴手礼。</div></li>
+        <li class="is-highlight"><span class="time">13:10–14:40</span><div><span class="hl-badge">亮点</span>红线周游巴士去大石公园看湖景富士山，河口湖自然生活馆进屋取暖、买伴手礼。</div></li>
         <li><span class="time">14:50–16:00</span><div>返回河口湖站周边。时间充裕且无强风，可加天上山富士山全景缆车，三人往返 3,000 日元。坐富士回游就不去山中湖。</div></li>
         <li><span class="time">傍晚</span><div>按当天时刻坐富士回游返新宿，再坐山手线回品川晚饭。有余力可顺路看东京塔夜景，不强制。</div></li>
       </ol>
@@ -608,14 +658,22 @@
     <!-- DAY 4 -->
     <section class="view tone-3" id="day4">
       <h2><svg class="jp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16M6 11v8M18 11v8M8 7h8l1.5 4h-11z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>★ Day 4 · 1月30日 周六 · 明治神宫、原宿、涩谷</h2>
+      <div class="day-highlights">
+        <p class="day-highlights-label"><span class="seal seal-gold">今日亮点</span></p>
+        <ul>
+          <li>明治神宫参道</li>
+          <li>KEEN、mont-bell 与唐吉诃德</li>
+          <li>SHIBUYA SKY 日落与夜景</li>
+        </ul>
+      </div>
       <div class="warn">若 1 月 30 日富士山明显更晴，可与 Day 3 对调。对调前先确认 SHIBUYA SKY 票面日期，门票按购买日使用。</div>
       <div class="card day-overview">
-        <div><b>主题</b>神社、青春街、涩谷夜景</div>
-        <div><b>节奏</b>中等。下午留时间给 SKY</div>
+        <div><b>主题</b>神社、原宿与涩谷购物、涩谷夜景</div>
+        <div><b>节奏</b>中等。下午留时间给 SKY，晚饭后再去唐吉诃德</div>
         <div><b>步行</b>中高，神宫参道和原宿到涩谷都可以走</div>
         <div><b>交通费参考</b>三人约 1,200–1,600 日元，孩子按儿童卡半价</div>
-        <div><b>提前购票</b>1 月 30 日 SHIBUYA SKY 于 2027 年 1 月 15 日周五北京时间 23:00 开售。大人票提前网上买；孩子的小人票当天窗口买</div>
-        <div><b>雨雪备选</b>神宫仍可去；SKY 可能因强风关闭屋顶，改涩谷 PARCO 室内逛</div>
+        <div><b>提前购票</b>1 月 30 日 SHIBUYA SKY 于 2027 年 1 月 15 日周五北京时间 23:00 开售。大人票提前网上买；孩子的小人票当天窗口买。三本护照随身，购物退税也要用</div>
+        <div><b>雨雪备选</b>神宫仍可去；SKY 可能因强风关闭屋顶，改涩谷 PARCO、mont-bell 和唐吉诃德室内逛</div>
       </div>
       <div class="route-block" data-route="day4"></div>
 
@@ -627,25 +685,29 @@
         <a class="maps" href="https://www.google.com/maps/dir/?api=1&origin=Shinagawa+Station&destination=Harajuku+Station&travelmode=transit" target="_blank" rel="noopener">导航：品川 → 原宿</a>
       </div>
       <div class="leg">
-        <strong>明治神宫 → 竹下通 → 涩谷 PARCO → Scramble Square</strong>
-        <p>神宫出来后先去表参道まい泉青山本店吃午饭，再逛竹下通。竹下通走到涩谷 PARCO 约 15–20 分钟。逛完明治神宫若孩子腿累，原宿到涩谷 PARCO 直接从原宿站坐 1 站山手线，或打起步价出租车。PARCO 逛完可顺路看 BEAMS JAPAN 涩谷和 TOWER RECORDS，再步行约 8–12 分钟到 Scramble Square。周六傍晚人多，建议 15:30 前抵达 14 楼窗口给孩子买小人票。</p>
-        <a class="maps" href="https://www.google.com/maps/dir/?api=1&origin=Meiji+Jingu&destination=Shibuya+PARCO&travelmode=walking" target="_blank" rel="noopener">导航：明治神宫 → 涩谷 PARCO</a>
+        <strong>明治神宫 → KEEN 原宿 → まい泉 → 竹下通 → 涩谷 PARCO → mont-bell → Scramble Square</strong>
+        <p>神宫出来后先顺路去 KEEN GARAGE HARAJUKU，再去表参道まい泉青山本店吃午饭，然后短逛竹下通。竹下通走到涩谷 PARCO 约 15–20 分钟。逛完明治神宫若孩子腿累，原宿到涩谷可从原宿站坐 1 站山手线，或打起步价出租车。PARCO 之后步行几分钟到 mont-bell 涩谷店，再步行约 8–12 分钟到 Scramble Square。周六傍晚人多，建议 15:30 前抵达 14 楼窗口给孩子买小人票。</p>
+        <a class="maps" href="https://www.google.com/maps/dir/?api=1&origin=Meiji+Jingu&destination=Shibuya+Scramble+Square&travelmode=walking" target="_blank" rel="noopener">导航：明治神宫 → 涩谷</a>
       </div>
       <div class="leg">
-        <strong>涩谷 → 品川 → 酒店</strong>
-        <p>涩谷站山手线回品川，约 15 分钟。成人 IC 约 209 日元，孩子 IC 约 104 日元。三人约 522 日元。</p>
+        <strong>涩谷晚饭 → MEGA 唐吉诃德涩谷本店 → 品川 → 酒店</strong>
+        <p>SKY 下来先吃饭。吃完再去宇田川町 28-6 的 MEGA 唐吉诃德涩谷本店集中扫货，买完直接坐山手线或打车回品川东京万豪，不用拎着重物再逛景点。涩谷站山手线回品川约 15 分钟。成人 IC 约 209 日元，孩子 IC 约 104 日元。三人约 522 日元。若缺码或不想拎太多，回酒店前可改到 mont-bell 品川店补货。</p>
         <a class="maps" href="https://www.google.com/maps/dir/?api=1&origin=Shibuya+Station&destination=Tokyo+Marriott+Hotel&travelmode=transit" target="_blank" rel="noopener">导航：涩谷 → 万豪</a>
       </div>
 
       <h3>分时段</h3>
       <ol class="timeline">
         <li><span class="time">08:30–09:10</span><div>出门。周六也可以稍晚一点再走。今天三本护照原件随身带。</div></li>
-        <li><span class="time">09:40–11:20</span><div>明治神宫。洗手、过鸟居、走参道到本殿。孩子可以看巨大的清酒桶墙。神宫免费。参道碎石路，穿防滑鞋。</div></li>
-        <li><span class="time">11:30–13:00</span><div>先去表参道まい泉青山本店吃午饭，再逛竹下通。可丽饼、棉花糖很甜，一人一份即可。</div></li>
-        <li><span class="time">13:20–15:00</span><div>涩谷 PARCO。任天堂商店、宝可梦中心、卡普空商店目前都在 6 楼，同楼集中逛。顺路可看 BEAMS JAPAN 涩谷的特色杂货与联名，以及 TOWER RECORDS。孩子腿累就从原宿坐一站或打车过来。控制停留时间，15:30 前到 Scramble Square。</div></li>
+        <li class="is-highlight"><span class="time">09:40–11:20</span><div><span class="hl-badge">亮点</span>明治神宫。洗手、过鸟居、走参道到本殿。孩子可以看巨大的清酒桶墙。神宫免费。参道碎石路，穿防滑鞋。</div></li>
+        <li class="is-highlight"><span class="time">11:20–11:55</span><div><span class="hl-badge">亮点</span>逛完明治神宫，走去原宿时顺路逛 KEEN GARAGE HARAJUKU（原宿直营旗舰店）。涩谷区神宫前 6-12-17 ダイヤモンドビル 1F。明治神宫前站 4 号口步行约 3 分钟，JR 原宿站表参道口步行约 7 分钟。营业 11:00–20:00。支持免税，结账出示护照。按 2026 年 11 月新政先付含税价，离境海关确认后再退。</div></li>
+        <li><span class="time">12:00–13:05</span><div>先去表参道まい泉青山本店吃午饭，再短逛竹下通。可丽饼、棉花糖很甜，一人一份即可。</div></li>
+        <li class="is-highlight"><span class="time">13:20–14:15</span><div><span class="hl-badge">亮点</span>涩谷 PARCO。任天堂商店、宝可梦中心、卡普空商店目前都在 6 楼，同楼集中逛。顺路可看 BEAMS JAPAN 涩谷的特色杂货与联名，以及 TOWER RECORDS。孩子腿累就从原宿坐一站或打车过来。控制停留时间，给 mont-bell 留出空档。</div></li>
+        <li class="is-highlight"><span class="time">14:15–15:00</span><div><span class="hl-badge">亮点</span>与涩谷 PARCO 连着逛 mont-bell 涩谷店（モンベル 渋谷店）。涩谷区宇田川町 11-5 モンベル渋谷ビル，紧邻涩谷 PARCO，整栋独栋，货最全，步行几分钟即达。营业 10:30–21:00。免税用 Pie VAT App，带护照；可提前装好，或在店内按指引操作。先付含税价，离境海关确认后再退税。15:00 离开，15:30 前到 Scramble Square。</div></li>
         <li><span class="time">15:15–15:30</span><div>到涩谷 Scramble Square 14 楼，先给孩子买小人票。大人票按预约时段入场。1 月下旬东京日落大约 17:00 前后，想看日落就订 16:20–16:40 附近的场次，以购票页实际时段为准。</div></li>
-        <li><span class="time">16:20–18:00</span><div>SHIBUYA SKY。先上 14 楼换票或扫码，再上 45、46 楼和屋顶。上屋顶后趁天亮先排队拍室外扶梯和转角玻璃，越晚人越多、光线越暗，然后再看日落和夜景。离场前逛 46 楼纪念品商店，买东京限定周边。屋顶风大，帽子手套戴好。</div></li>
-        <li><span class="time">18:15–19:30</span><div>涩谷晚饭，回品川。</div></li>
+        <li class="is-highlight"><span class="time">16:20–18:00</span><div><span class="hl-badge">亮点</span>SHIBUYA SKY。先上 14 楼换票或扫码，再上 45、46 楼和屋顶。上屋顶后趁天亮先排队拍室外扶梯和转角玻璃，越晚人越多、光线越暗，然后再看日落和夜景。离场前逛 46 楼纪念品商店，买东京限定周边。屋顶风大，帽子手套戴好。</div></li>
+        <li><span class="time">18:15–19:15</span><div>涩谷晚饭。吃完再去购物，避免拎着大包吃饭。</div></li>
+        <li class="is-highlight"><span class="time">19:15–20:30</span><div><span class="hl-badge">亮点</span>晚饭后集中逛 MEGA 唐吉诃德 涩谷本店（MEGAドン・キホーテ渋谷本店）。涩谷区宇田川町 28-6，涩谷站八公口步行约 5 分钟。24 小时营业。支持免税，带护照；店内先付含税价。买完大包小包直接坐山手线或打车回品川东京万豪酒店，全程不用拎重物逛景点。若缺码或不想一次买齐，回酒店前可改到 mont-bell 品川店补货。</div></li>
+        <li><span class="time">20:30 前后</span><div>从涩谷回品川，再回东京万豪酒店。</div></li>
       </ol>
       <p>拍照：上屋顶后先拍室外扶梯和转角玻璃，再拍十字路口和铁塔方向；神宫大鸟居适合全家福。避坑：SKY 屋顶常要求把自拍杆、三脚架和大包寄存，口袋里的小物件也要收好，以免掉落。哈利波特影城需半天以上，三人票大约 17,200–19,000 日元，继续不排。</p>
 
@@ -668,8 +730,8 @@
         </article>
         <article>
           <h4>晚餐 · 涩谷回转寿司或家庭餐厅</h4>
-          <p>SKY 下来后就近吃，人均约 2,000–3,500 日元。周六晚上涩谷排队长，看到等位超过 30 分钟就换一家。</p>
-          <p class="muted">备选：回品川站吃饭，孩子能早点坐下。</p>
+          <p>SKY 下来后就近吃，人均约 2,000–3,500 日元。周六晚上涩谷排队长，看到等位超过 30 分钟就换一家。吃完再去唐吉诃德，不要先购物再吃饭。</p>
+          <p class="muted">备选：若孩子已经很累，晚饭后直接回品川，唐吉诃德改到别的晚上或放弃大采购。</p>
           <a href="https://www.google.com/maps/search/?api=1&query=Shibuya+conveyor+belt+sushi" target="_blank" rel="noopener">地图搜索涩谷回转寿司</a>
         </article>
       </div>
@@ -688,7 +750,9 @@
         <li>今天 SHIBUYA SKY 入场核验需要孩子的护照原件，三本护照都随身携带。买孩子的小人票时窗口要核对年龄。11 岁、未满 12 岁，按小人票。务必 15:30 前到 14 楼窗口，避开周六傍晚排队。</li>
         <li>上屋顶后趁天亮先排队拍室外扶梯和转角玻璃，再看日落和夜景。离场前逛 46 楼纪念品商店。</li>
         <li>逛完明治神宫若孩子腿累，原宿到涩谷不要硬走，从原宿站坐 1 站山手线，或打起步价出租车。</li>
-        <li>涩谷站出口多，SKY 认准 Scramble Square。PARCO 在涩谷站附近，任天堂、宝可梦、卡普空目前集中在 6 楼。顺路备选店是 BEAMS JAPAN 涩谷和 TOWER RECORDS。</li>
+        <li>涩谷站出口多，SKY 认准 Scramble Square。PARCO 在涩谷站附近，任天堂、宝可梦、卡普空目前集中在 6 楼。顺路备选店是 BEAMS JAPAN 涩谷和 TOWER RECORDS。mont-bell 涩谷店在宇田川町 11-5，和 PARCO 同一片区。</li>
+        <li>今天三本护照都要带。KEEN 和唐吉诃德结账出示护照；mont-bell 用 Pie VAT App。同店同日未税满 5,000 日元才可能退。旅途中要吃或用的东西单独结账。</li>
+        <li>唐吉诃德放在晚饭后。周六夜里免税柜台可能排队，超过能接受的等待就先回酒店，缺的东西第二天到 mont-bell 品川店补。</li>
         <li>哈利波特影城需半天以上，三人票大约 17,200–19,000 日元，本行程继续不排。</li>
       </ul>
       <h3>小红书参考攻略</h3>
@@ -703,6 +767,14 @@
     <!-- DAY 5 -->
     <section class="view tone-5" id="day5">
       <h2><svg class="jp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3-3 6-3 9 0s6 3 9 0M4 18h16M7 11h10v4H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>★ Day 5 · 1月31日 周日 · 镰仓与江之电</h2>
+      <div class="day-highlights">
+        <p class="day-highlights-label"><span class="seal seal-gold">今日亮点</span></p>
+        <ul>
+          <li>江之电海景列车</li>
+          <li>镰仓高校前看海</li>
+          <li>江之岛，体力不够可删</li>
+        </ul>
+      </div>
       <div class="warn"><strong>Day 3 与 Day 5 天气互换策略。</strong>1 月 27 日、28 日、29 日晚上查 See Fuji 能见度预报和河口湖实时摄像头。默认 1 月 29 日周五去富士山，1 月 31 日周日走镰仓。若周日更晴、富士山能见度 6 分以上，就把富士山改到周日，镰仓改到周五。已买的富士回游指定席如何变更，见总览「需要提前准备好的事项」。</div>
       <div class="card day-overview">
         <div><b>主题</b>古都、大佛、江之电、海边</div>
@@ -745,9 +817,9 @@
         <li><span class="time">08:10–09:10</span><div>横须贺线去镰仓。周末车上可能没有座位，让孩子靠门边站稳。</div></li>
         <li><span class="time">09:20–10:40</span><div>走若宫大路、段葛去鹤冈八幡宫。参道、舞殿、本宫。孩子可以看鸽子和池塘，不强迫抽签。</div></li>
         <li><span class="time">11:00–12:10</span><div>回小町通，优先去お料理 とみやま吃釜扬しらす丼。想订午饭只能订 11:00 入店。队太长就换一家。1 月没有当地生しらす，点釜扬げ即可。</div></li>
-        <li><span class="time">12:30–14:00</span><div>江之电到长谷，看大佛。冬季 8:00–17:00，最终入场提前 15 分钟。进入佛像内部另付 50 日元，内部 16:30 关闭。</div></li>
-        <li><span class="time">14:20–15:20</span><div>镰仓高校前看海和江之电。风大，拍完就走。</div></li>
-        <li><span class="time">15:30–16:40</span><div>可选江之岛。冬天日落早，上岛只走青铜鸟居和海边，不排展望灯塔也可以。</div></li>
+        <li class="is-highlight"><span class="time">12:30–14:00</span><div><span class="hl-badge">亮点</span>江之电到长谷，看大佛。冬季 8:00–17:00，最终入场提前 15 分钟。进入佛像内部另付 50 日元，内部 16:30 关闭。</div></li>
+        <li class="is-highlight"><span class="time">14:20–15:20</span><div><span class="hl-badge">亮点</span>镰仓高校前看海和江之电。风大，拍完就走。</div></li>
+        <li class="is-highlight"><span class="time">15:30–16:40</span><div><span class="hl-badge">亮点</span>可选江之岛。冬天日落早，上岛只走青铜鸟居和海边，不排展望灯塔也可以。</div></li>
         <li><span class="time">17:00 前后</span><div>若去了江之岛，走到湘南江之岛站，坐湘南单轨约 14 分钟到大船，再换 JR 回品川。江之岛站没有 JR，不要再挤江之电回镰仓。若没上岛，从镰仓坐 JR 回品川。</div></li>
       </ol>
 
@@ -792,6 +864,7 @@
         <li>大佛冬季关门早，16:00 前结束参观更稳。</li>
         <li>去八幡宫走若宫大路，回程再进小町通，避开正午最挤的一段。</li>
         <li>雨雪就改丰洲 teamLab Planets，或银座、涩谷室内逛吃。</li>
+        <li>若 Day 4 在涩谷没买齐、缺码，或不想拎太多，今天回品川酒店前可顺路到 mont-bell 品川店补货。港区高轮 4-8-4 モンベル高轮ビル 1F，品川站高轮口步行约 5 分钟，离东京万豪很近。今天是周日，营业 10:00–20:00，过点就不要再去。免税用 Pie VAT App，带护照。</li>
       </ul>
       <h3>小红书参考攻略</h3>
       <ul class="xhs-list">
@@ -805,6 +878,13 @@
     <!-- DAY 6 -->
     <section class="view tone-6" id="day6">
       <h2><svg class="jp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h11l5-3 2 1-4 4H3zM6 15v3M16 15v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>★ Day 6 · 2月1日 周一 · 羽田返程</h2>
+      <div class="day-highlights">
+        <p class="day-highlights-label"><span class="seal seal-gold">今日亮点</span></p>
+        <ul>
+          <li>羽田 T3 江户小路午餐</li>
+          <li>安检后 107、147 登机口附近皮卡丘限定贩卖机</li>
+        </ul>
+      </div>
       <div class="card day-overview">
         <div><b>主题</b>早餐、退房，一次去羽田 T3</div>
         <div><b>节奏</b>按 14:30 起飞倒推，上午不排景点</div>
@@ -849,8 +929,8 @@
         <li><span class="time">09:50–10:20</span><div>可在品川站寄存柜放箱子，顺路补一点货；也可以直接坐京急去羽田 T3。</div></li>
         <li><span class="time">11:00–11:15 前</span><div>有市区退税购物时，按这个时间抵达羽田 T3。先别托运。到 3 楼出发大厅做海关确认。</div></li>
         <li><span class="time">确认之后</span><div>绿灯再去东航柜台值机托运。红灯就带全部免税品到海关人工查验，查完再托运。切忌先托运再扫码。</div></li>
-        <li><span class="time">12:00–12:50</span><div>到 4 楼江户小路、安检前吃和豚かつ仙。箱子已托运，吃完再安检。饭点可能要等，超过 30 分钟就改航站楼其他店。</div></li>
-        <li><span class="time">12:50–14:00</span><div>安检。之后可在免税店直接免税购买东京香蕉、白色恋人和药妆。过安检后去 107、147 登机口附近找宝可梦自动售卖机，有机会买到羽田限定的空姐皮卡丘或机长皮卡丘。</div></li>
+        <li class="is-highlight"><span class="time">12:00–12:50</span><div><span class="hl-badge">亮点</span>到 4 楼江户小路、安检前吃和豚かつ仙。箱子已托运，吃完再安检。饭点可能要等，超过 30 分钟就改航站楼其他店。</div></li>
+        <li class="is-highlight"><span class="time">12:50–14:00</span><div><span class="hl-badge">亮点</span>安检。之后可在免税店直接免税购买东京香蕉、白色恋人和药妆。过安检后去 107、147 登机口附近找宝可梦自动售卖机，有机会买到羽田限定的空姐皮卡丘或机长皮卡丘。</div></li>
         <li><span class="time">14:30</span><div>MU538 起飞，17:30 到上海虹桥 T1。登机口以当天机场显示为准。</div></li>
       </ol>
 
@@ -1116,6 +1196,7 @@
       <ul>
         <li>结账出示护照原件，按店家指引扫收据上的 QR Code，登记护照和退款方式。</li>
         <li>退款方式可能是信用卡、电子钱包、银行账户或机场现金。各店和退税运营商可能扣 0–2% 或更高的手续费，以店内说明为准。</li>
+        <li>mont-bell 涩谷店和品川店的免税使用 Pie VAT App。可提前装好并注册，或在店内按指引操作。两家都适用 2026 年 11 月 1 日起的先含税付款、离境海关确认后再退税新规。</li>
         <li>旅途中要吃或用的零食、日用品，务必单独结账，不要凑进准备退税的小票。</li>
       </ul>
 
