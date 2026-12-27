@@ -1,4 +1,4 @@
-const CACHE = "tokyo-family-guide-v28";
+const CACHE = "tokyo-family-guide-v29";
 const FILES = [
   "./",
   "./index.html",
